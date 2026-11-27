@@ -8,6 +8,7 @@
     "license": "MIT",
     "type": "symfony-bundle",
     "require": {
+        "survos/kit-bundle": "^2.45",
         "php": "^8.5",
         "symfony/config": "^7.4||^8.1",
         "symfony/dependency-injection": "^7.4||^8.1",

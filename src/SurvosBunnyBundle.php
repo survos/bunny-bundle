@@ -13,23 +13,23 @@ use Survos\BunnyBundle\Command\BunnyUploadCommand;
 use Survos\BunnyBundle\Controller\BunnyController;
 use Survos\BunnyBundle\Service\BunnyService;
 use Survos\BunnyBundle\Twig\TwigExtension;
+use Survos\Kit\AbstractSurvosBundle;
+use Survos\Kit\Routing\ConfigurableRoutesInterface;
+use Survos\Kit\Traits\HasConfigurableRoutes;
 use Survos\SimpleDatatables\SurvosSimpleDatatablesBundle;
 use Symfony\Component\Config\Definition\Builder\ArrayNodeDefinition;
 use Symfony\Component\Config\Definition\Configurator\DefinitionConfigurator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
-use Symfony\Component\HttpKernel\Bundle\AbstractBundle;
-use Symfony\Component\Routing\Loader\Configurator\RoutingConfigurator;
 
-class SurvosBunnyBundle extends AbstractBundle
+class SurvosBunnyBundle extends AbstractSurvosBundle implements ConfigurableRoutesInterface
 {
-    public function configureRoutes(RoutingConfigurator $routes): void
-    {
-        $routes->import(dirname(__DIR__).'/src/Controller/', 'attribute');
-    }
+    use HasConfigurableRoutes;
 
     public function loadExtension(array $config, ContainerConfigurator $container, ContainerBuilder $builder): void
     {
+        parent::loadExtension($config, $container, $builder);
+
         // get all bundles https://symfony.com/doc/current/bundles/prepend_extension.html
         $bundles = $builder->getParameter('kernel.bundles');
         $hasSimpleDatatables = in_array(SurvosSimpleDatatablesBundle::class, array_values($bundles));
@@ -81,6 +81,7 @@ class SurvosBunnyBundle extends AbstractBundle
 
     public function configure(DefinitionConfigurator $definition): void
     {
+        $this->addRouteOptions($definition->rootNode()->children(), '/bunny');
         $rootNode = $definition->rootNode();
         $rootNode
             ->children()

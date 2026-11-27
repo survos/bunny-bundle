@@ -1,5 +1,0 @@
-survos_bunny:
-  type: attribute
-  resource:
-    path: '@SurvosBunnyBundle/src/Controller/'
-    namespace: Survos\BunnyBundle\Controller
